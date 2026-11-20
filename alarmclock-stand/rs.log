@@ -1,0 +1,8 @@
+Unknown --view option 'left' ignored. Use -h to list available options.
+Compiling design (CSG Products normalization)...
+Normalized CSG tree has 37 elements
+Geometries in cache: 68
+Geometry cache size in bytes: 8575008
+CGAL Polyhedrons in cache: 0
+CGAL cache size in bytes: 0
+Total rendering time: 0:00:09.668
