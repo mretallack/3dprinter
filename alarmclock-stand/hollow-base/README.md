@@ -16,6 +16,27 @@ the base block is hollowed from the underside and braced with a rib grid.
 `esp32_stand_solid.stl` is a copy of the original solid model, kept here so the
 mod can be rebuilt without the rest of the repo.
 
+## Licence and attribution
+
+The source design is a user-made model on MakerWorld, not an original design
+here. That model is licensed under **Creative Commons
+Attribution-NonCommercial** (CC BY-NC).
+
+| Item | Detail |
+| --- | --- |
+| Source model | [Waveshare ESP32-S3-Touch-LCD-1.54 charging dock](https://makerworld.com/en/models/3415388-waveshare-esp32-s3-touch-lcd-1-54-charging-dock#profileId-3890938) |
+| Author | MakerWorld user who published that model |
+| Licence | CC BY-NC |
+| Licence text | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+
+This hollow-base version is a derivative of that model. It carries the same
+licence: **CC BY-NC**. You may share and adapt it for non-commercial use only,
+and you must credit the original author and this repo. Commercial use is not
+allowed.
+
+The device dimensions come from the Waveshare drawing, as cited in
+`../README.md`.
+
 ## What changed from the solid version
 
 | Feature | Solid | Hollow |
