@@ -137,5 +137,5 @@ if (part == "assembly") {
 } else if (part == "left_print") {
   for_print() left_half();
 } else if (part == "right_print") {
-  translate([base_w / 2 + 5, 0, 0]) for_print() right_half();
+  for_print() right_half();
 }
