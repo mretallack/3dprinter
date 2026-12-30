@@ -57,14 +57,17 @@ silicone along the inside seam.
 ## Files
 
 - `rain_gauge_cover.scad` - parametric model
+- `rain_gauge_cover_left.stl` - left half, print orientation (ready to slice)
+- `rain_gauge_cover_right.stl` - right half, print orientation (ready to slice)
 - `cover_assembly.png` - render
 - `cover_left_print.png` - left half, print orientation
+- `cover_right_print.png` - right half, print orientation
 
 ## Build
 
 ```bash
 docker run --rm -v "$(pwd):/data" openscad/openscad:latest \
-  openscad -D 'part="left_print"' -o /data/left.stl /data/rain_gauge_cover.scad
+  openscad -D 'part="left_print"' -o /data/rain_gauge_cover_left.stl /data/rain_gauge_cover.scad
 docker run --rm -v "$(pwd):/data" openscad/openscad:latest \
-  openscad -D 'part="right_print"' -o /data/right.stl /data/rain_gauge_cover.scad
+  openscad -D 'part="right_print"' -o /data/rain_gauge_cover_right.stl /data/rain_gauge_cover.scad
 ```
