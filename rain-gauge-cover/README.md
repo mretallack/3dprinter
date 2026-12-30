@@ -1,29 +1,32 @@
 # Rain gauge cover
 
-A slip-on cover for the Misol rain gauge, split in two halves so each half fits
-a Weedo Tina2 bed (100 x 100 x 100 mm).
+A slip-on cover for the Misol WH-SP-RG rain gauge, split in two halves so each
+half fits a Weedo Tina2 bed (100 x 100 x 100 mm). Like the original, it is an
+open sleeve: open at the top and the bottom, no roof.
 
-## Gauge drawing
+## Gauge drawing and spec
 
 | Part | Size |
 | --- | --- |
-| Body footprint | ~110 x 55 mm |
-| Body height | 83 mm |
-| Base plate | 150 x 60 mm, 11 mm thick |
-| Total height | 94 mm |
+| Overall | 150 x 60 x 94 mm |
+| Cover bottom (outer) | 120 x 60 mm |
+| Cover top (outer) | 115 x 55 mm |
+| Cover height | 83 mm |
+| Base plate | 150 x 60 x 11 mm |
 | Mounting holes | 2 x Ø5, 136 mm apart |
-| Depth | 60 mm |
+
+Sources: the Misol drawing, the manuals.plus spec (150 x 60 x 94 mm) and the
+Misol product photos showing the open sleeve.
 
 ## Cover design
 
 | Feature | Value |
 | --- | --- |
-| Outer bottom | 115.8 x 60.8 mm |
-| Outer top | 109.8 x 56.8 mm |
-| Height | 84 mm |
+| Bottom outer | 120 x 60 mm |
+| Top outer | 115 x 55 mm |
+| Height | 83 mm |
 | Wall | 2.4 mm |
-| Clearance over body | 0.5 mm per side |
-| Top opening | 90 x 36 mm, flared 4 mm per side at the roof |
+| Top and bottom | open |
 | Split | down the middle at x = 0 |
 | Joint | 10 mm tongue on the left half, 1.2 mm thick, 0.2 mm glue gap |
 
@@ -31,11 +34,10 @@ a Weedo Tina2 bed (100 x 100 x 100 mm).
 
 | Part | Footprint | With 8 mm raft | Height | Fits 100 mm bed |
 | --- | --- | --- | --- | --- |
-| Left half | 67.9 x 60.8 | 83.9 x 76.8 | 84 | yes |
-| Right half | 57.9 x 60.8 | 73.9 x 76.8 | 84 | yes |
+| Left half | 70 x 60 | 86 x 76 | 83 | yes |
+| Right half | 60 x 60 | 76 x 76 | 83 | yes |
 
-Print both halves **upside down** (roof on the bed) - the `*_print` parts are
-already flipped. No supports needed.
+Print both halves upright, open end on the bed. No supports needed.
 
 ## Glue and seal
 
