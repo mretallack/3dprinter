@@ -2,8 +2,9 @@
 
 A slip-on cover for the Misol WH-SP-RG rain gauge, split in two halves so each
 half fits a Weedo Tina2 bed (100 x 100 x 100 mm). Like the original, the top
-is closed, set 20 mm below the rim, so the rim forms a lip around a shallow
-recess.
+is a funnel: the rim forms a lip around a recess about 18 mm deep, the floor
+slopes down to a small drain hole in the centre, and water drops through it
+into the tipping bucket.
 
 ## Gauge drawing and spec
 
@@ -27,7 +28,9 @@ Misol product photos showing the open sleeve.
 | Top outer | 115 x 55 mm |
 | Height | 83 mm |
 | Wall | 2.4 mm |
-| Top | closed, 20 mm below the rim |
+| Top | funnel floor about 18 mm below the rim |
+| Recess | 110 x 50 mm, sloping to the centre |
+| Drain hole | 12 x 8 mm, centre of the funnel |
 | Bottom | open |
 | Split | down the middle at x = 0 |
 | Joint | 10 mm tongue on the left half, 1.2 mm thick, 0.2 mm glue gap |
@@ -39,7 +42,7 @@ Misol product photos showing the open sleeve.
 | Left half | 70 x 60 | 86 x 76 | 83 | yes |
 | Right half | 60 x 60 | 76 x 76 | 83 | yes |
 
-Print both halves upright, open bottom on the bed. The closed top is a bridge,
+Print both halves upright, open bottom on the bed. The funnel top is a bridge,
 so use tree supports from the build plate.
 
 ## Glue and seal

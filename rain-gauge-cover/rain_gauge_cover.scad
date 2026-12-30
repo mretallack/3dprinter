@@ -19,6 +19,8 @@ top_d  = 55;     // outer depth at the top
 height = 83;     // cover height (it rests on the gauge base plate)
 wall   = 2.4;    // printed wall thickness
 lip_h  = 20;     // depth of the recess below the top rim
+drain_w = 12;    // drain hole width in the funnel floor
+drain_d = 8;     // drain hole depth in the funnel floor
 
 // ---------- seam joint ----------
 lip       = 1.2; // tongue thickness
@@ -61,11 +63,25 @@ module recess_solid() {
               top_w - 2 * wall, top_d - 2 * wall, roof_top, height);
 }
 
+// shallow pyramid funnel: floor slopes from the recess edge down to the drain
+module funnel_cut() {
+  taper_solid(in_w(roof_top), in_d(roof_top), drain_w, drain_d,
+              roof_top, cav_top);
+}
+
+// drain hole through the funnel floor into the bucket
+module drain_hole() {
+  translate([0, 0, cav_top + 1])
+    cube([drain_w, drain_d, 8], center = true);
+}
+
 module cover() {
   difference() {
     outer_solid();
     cavity_solid();
     recess_solid();
+    funnel_cut();
+    drain_hole();
   }
 }
 
