@@ -118,9 +118,10 @@ module right_half() {
   }
 }
 
-// print orientation: open bottom on the bed, walls rise straight up
+// print orientation: lie the half on its long outer side (y = -30 wall on the
+// bed). The funnel floor becomes a near-vertical wall, so no supports needed.
 module for_print() {
-  children();
+  translate([0, 0, base_d / 2]) rotate([90, 0, 0]) children();
 }
 
 if (part == "assembly") {

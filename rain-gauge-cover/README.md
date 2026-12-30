@@ -39,11 +39,12 @@ Misol product photos showing the open sleeve.
 
 | Part | Footprint | With 8 mm raft | Height | Fits 100 mm bed |
 | --- | --- | --- | --- | --- |
-| Left half | 70 x 60 | 86 x 76 | 83 | yes |
-| Right half | 60 x 60 | 76 x 76 | 83 | yes |
+| Left half | 70 x 83 | 86 x 99 | 60 | yes, tight |
+| Right half | 60 x 83 | 76 x 99 | 60 | yes, tight |
 
-Print both halves upright, open bottom on the bed. The funnel top is a bridge,
-so use tree supports from the build plate.
+Print each half lying on its long outer side, so the funnel floor stands up as
+a wall. No supports needed. The 99 mm length is close to the bed limit: drop
+the raft margin to 6 mm to get 95 mm if the slicer complains.
 
 ## Glue and seal
 
