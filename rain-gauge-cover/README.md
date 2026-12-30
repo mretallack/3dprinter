@@ -37,14 +37,15 @@ Misol product photos showing the open sleeve.
 
 ## Print fit
 
-| Part | Footprint | With 8 mm raft | Height | Fits 100 mm bed |
+| Part | Footprint | With 7 mm raft | Height | Fits 100 mm bed |
 | --- | --- | --- | --- | --- |
-| Left half | 70 x 83 | 86 x 99 | 60 | yes, tight |
-| Right half | 60 x 83 | 76 x 99 | 60 | yes, tight |
+| Left half | 70 x 84.7 | 84 x 98.7 | 60 | yes, tight |
+| Right half | 60 x 84.7 | 74 x 98.7 | 60 | yes, tight |
 
 Print each half lying on its long outer side, so the funnel floor stands up as
-a wall. No supports needed. The 99 mm length is close to the bed limit: drop
-the raft margin to 6 mm to get 95 mm if the slicer complains.
+a wall. No supports needed. The sides taper 1.7 deg, so the print orientation
+tilts the part by that much to lay the wall flat on the bed. The 84.7 mm length
+is close to the bed limit: use a 7 mm raft margin so it fits in 100 mm.
 
 ## Glue and seal
 
