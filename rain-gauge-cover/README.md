@@ -39,15 +39,17 @@ Misol product photos showing the open sleeve.
 
 | Part | Footprint | With 7 mm raft | Height | Fits 100 mm bed | Print time |
 | --- | --- | --- | --- | --- | --- |
-| Left half | 70 x 84.7 | 84 x 98.7 | 60 | yes, tight | ~5.1 h, ~55 g |
-| Right half | 60 x 84.7 | 74 x 98.7 | 60 | yes, tight | ~5.0 h, ~53 g |
+| Left half | 84.8 x 60 | 98.8 x 74 | 60 (tongue to 70) | yes, tight | ~5.1 h, ~55 g |
+| Right half | 84.8 x 60 | 98.8 x 74 | 60 | yes, tight | ~5.0 h, ~53 g |
 
 Times from CuraEngine, 0.2 mm layers, 20% infill, 7 mm raft.
 
-Print each half lying on its long outer side, so the funnel floor stands up as
-a wall. No supports needed. The sides taper 1.7 deg, so the print orientation
-tilts the part by that much to lay the wall flat on the bed. The 84.7 mm length
-is close to the bed limit: use a 7 mm raft margin so it fits in 100 mm.
+Each half stands on its own outer end wall: the left half on its left
+(x = -60) wall, the right half on its right (x = +60) wall. The funnel floor
+then stands up as a wall, so no supports are needed. The ends taper 1.7 deg,
+so the print orientation tilts the part by that much about Y to lay the wall
+flat on the bed. The 84.8 mm length is close to the bed limit: use a 7 mm raft
+margin so it fits in 100 mm.
 
 ## Glue and seal
 

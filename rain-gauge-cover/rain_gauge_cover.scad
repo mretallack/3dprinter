@@ -118,19 +118,21 @@ module right_half() {
   }
 }
 
-// print orientation: lie the half on its long outer side (y = -30 wall on the
-// bed). The funnel floor becomes a near-vertical wall, so no supports needed.
-// The sides taper 1.7 deg, so tilt the part by that much to lay the wall flat.
-tilt = atan(((base_d - top_d) / 2) / height);
-// roll the top toward the back (-90 anticlockwise about X): y = -30 wall down
-module for_print() {
-  translate([0, 0, base_d / 2 * sin(90 + tilt)])
-    rotate([90 + tilt, 0, 0]) children();
+// print orientation: stand each half on its outer end wall, so the funnel
+// floor becomes a near-vertical wall and no supports are needed.
+// Each half is on its own side: left half on the left (x = -60) wall, right
+// half on the right (x = +60) wall. The ends taper 1.7 deg, so tilt the part
+// by that much about Y so the wall lies flat on the bed.
+tilt = atan(((base_w - top_w) / 2) / height);
+// left half on its left (x = -60) end wall
+module for_print_left_side() {
+  translate([0, 0, base_w / 2 * sin(90 + tilt)])
+    rotate([0, -(90 + tilt), 0]) children();
 }
-// roll the top the other way (90 clockwise about X): y = +30 wall down
-module for_print_mirror() {
-  translate([0, 0, base_d / 2 * sin(90 - tilt)])
-    rotate([90 - tilt, 0, 0]) children();
+// right half on its right (x = +60) end wall
+module for_print_right_side() {
+  translate([0, 0, base_w / 2 * sin(90 + tilt)])
+    rotate([0, 90 + tilt, 0]) children();
 }
 
 if (part == "assembly") {
@@ -141,7 +143,7 @@ if (part == "assembly") {
 } else if (part == "right") {
   right_half();
 } else if (part == "left_print") {
-  for_print() left_half();
+  for_print_left_side() left_half();
 } else if (part == "right_print") {
-  for_print_mirror() right_half();
+  for_print_right_side() right_half();
 }
