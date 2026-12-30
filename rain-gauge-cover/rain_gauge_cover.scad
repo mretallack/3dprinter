@@ -1,10 +1,10 @@
 // Rain gauge replacement cover, split into two halves for a 100 mm bed.
 //
-// Same shape as the original Misol WH-SP-RG cover: an open sleeve, open at the
-// top and the bottom, that slides over the tipping bucket on the base plate.
-// Sizes taken from the Misol drawing: cover 120 x 60 at the bottom,
-// 115 x 55 at the top, 83 mm tall; base plate 150 x 60 x 11 mm; two Ø5 holes
-// 136 mm apart.
+// Same shape as the original Misol WH-SP-RG cover: a sleeve that slides over
+// the tipping bucket on the base plate. Its top is closed, set 20 mm down
+// below the top rim, so the rim forms a lip around a shallow recess.
+// Sizes from the Misol drawing: cover 120 x 60 at the bottom, 115 x 55 at the
+// top, 83 mm tall; base plate 150 x 60 x 11 mm; two O5 holes 136 mm apart.
 //
 // The half seam is the x = 0 plane. The left half carries a thin tongue that
 // sits inside the right half's wall so the two halves line up when glued.
@@ -18,6 +18,7 @@ top_w  = 115;    // outer width at the top
 top_d  = 55;     // outer depth at the top
 height = 83;     // cover height (it rests on the gauge base plate)
 wall   = 2.4;    // printed wall thickness
+lip_h  = 20;     // depth of the recess below the top rim
 
 // ---------- seam joint ----------
 lip       = 1.2; // tongue thickness
@@ -25,8 +26,10 @@ lip_len   = 10;  // how far the tongue reaches across the seam
 lip_clear = 0.2; // glue gap between tongue and the other half
 
 // ---------- derived ----------
-iw = base_w - 2 * wall; // inner bottom width
-id_ = base_d - 2 * wall; // inner bottom depth
+iw = base_w - 2 * wall;    // inner bottom width
+id_ = base_d - 2 * wall;   // inner bottom depth
+cav_top = height - lip_h;  // underside of the closed top
+roof_top = cav_top + wall; // upper side of the closed top
 lip_eff = lip - lip_clear;
 
 part = "assembly"; // assembly | left | right | left_print | right_print
@@ -38,18 +41,31 @@ module taper_solid(w0, d0, w1, d1, z0, z1) {
   }
 }
 
+// outer shape of the whole cover
 module outer_solid() {
   taper_solid(base_w, base_d, top_w, top_d, 0, height);
 }
 
-module inner_solid() {
-  taper_solid(iw, id_, top_w - 2 * wall, top_d - 2 * wall, 0, height);
+// inner shape at height z
+function in_w(z) = iw + (top_w - 2 * wall - iw) * z / height;
+function in_d(z) = id_ + (top_d - 2 * wall - id_) * z / height;
+
+// hollow under the closed top (open at the bottom)
+module cavity_solid() {
+  taper_solid(iw, id_, in_w(cav_top), in_d(cav_top), 0, cav_top);
+}
+
+// shallow recess above the closed top (open at the rim)
+module recess_solid() {
+  taper_solid(in_w(roof_top), in_d(roof_top),
+              top_w - 2 * wall, top_d - 2 * wall, roof_top, height);
 }
 
 module cover() {
   difference() {
     outer_solid();
-    inner_solid();
+    cavity_solid();
+    recess_solid();
   }
 }
 
@@ -58,12 +74,12 @@ module tongue() {
   intersection() {
     difference() {
       taper_solid(iw + 2 * lip_eff, id_ + 2 * lip_eff,
-                  top_w - 2 * wall + 2 * lip_eff, top_d - 2 * wall + 2 * lip_eff,
-                  0, height);
-      inner_solid();
+                  in_w(cav_top) + 2 * lip_eff, in_d(cav_top) + 2 * lip_eff,
+                  0, cav_top);
+      cavity_solid();
     }
-    translate([lip_len / 2, 0, height / 2])
-      cube([lip_len, 3 * base_d, height + 4], center = true);
+    translate([lip_len / 2, 0, cav_top / 2])
+      cube([lip_len, 3 * base_d, cav_top + 4], center = true);
   }
 }
 
@@ -86,7 +102,7 @@ module right_half() {
   }
 }
 
-// print orientation: open end on the bed, walls rise straight up
+// print orientation: open bottom on the bed, walls rise straight up
 module for_print() {
   children();
 }

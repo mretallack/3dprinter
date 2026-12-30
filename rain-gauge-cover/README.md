@@ -1,8 +1,9 @@
 # Rain gauge cover
 
 A slip-on cover for the Misol WH-SP-RG rain gauge, split in two halves so each
-half fits a Weedo Tina2 bed (100 x 100 x 100 mm). Like the original, it is an
-open sleeve: open at the top and the bottom, no roof.
+half fits a Weedo Tina2 bed (100 x 100 x 100 mm). Like the original, the top
+is closed, set 20 mm below the rim, so the rim forms a lip around a shallow
+recess.
 
 ## Gauge drawing and spec
 
@@ -26,7 +27,8 @@ Misol product photos showing the open sleeve.
 | Top outer | 115 x 55 mm |
 | Height | 83 mm |
 | Wall | 2.4 mm |
-| Top and bottom | open |
+| Top | closed, 20 mm below the rim |
+| Bottom | open |
 | Split | down the middle at x = 0 |
 | Joint | 10 mm tongue on the left half, 1.2 mm thick, 0.2 mm glue gap |
 
@@ -37,7 +39,8 @@ Misol product photos showing the open sleeve.
 | Left half | 70 x 60 | 86 x 76 | 83 | yes |
 | Right half | 60 x 60 | 76 x 76 | 83 | yes |
 
-Print both halves upright, open end on the bed. No supports needed.
+Print both halves upright, open bottom on the bed. The closed top is a bridge,
+so use tree supports from the build plate.
 
 ## Glue and seal
 
