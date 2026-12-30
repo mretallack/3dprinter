@@ -122,9 +122,15 @@ module right_half() {
 // bed). The funnel floor becomes a near-vertical wall, so no supports needed.
 // The sides taper 1.7 deg, so tilt the part by that much to lay the wall flat.
 tilt = atan(((base_d - top_d) / 2) / height);
+// roll the top toward the back (-90 anticlockwise about X): y = -30 wall down
 module for_print() {
   translate([0, 0, base_d / 2 * sin(90 + tilt)])
     rotate([90 + tilt, 0, 0]) children();
+}
+// roll the top the other way (90 clockwise about X): y = +30 wall down
+module for_print_mirror() {
+  translate([0, 0, base_d / 2 * sin(90 - tilt)])
+    rotate([90 - tilt, 0, 0]) children();
 }
 
 if (part == "assembly") {
@@ -137,5 +143,5 @@ if (part == "assembly") {
 } else if (part == "left_print") {
   for_print() left_half();
 } else if (part == "right_print") {
-  for_print() right_half();
+  for_print_mirror() right_half();
 }
