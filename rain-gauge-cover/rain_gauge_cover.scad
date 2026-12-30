@@ -14,9 +14,10 @@ height  = 84;    // cover height (it rests on the gauge base plate)
 taper_w = 6;     // the top is this much narrower than the bottom
 taper_d = 4;     // the top is this much shallower than the bottom
 
-// ---------- top opening (0 = closed roof) ----------
-top_hole_w = 0;
-top_hole_d = 0;
+// ---------- funnel opening (0 = closed roof) ----------
+top_hole_w = 90;  // throat width
+top_hole_d = 36;  // throat depth
+flare      = 4;   // extra opening per side at the roof surface
 
 // ---------- seam joint ----------
 lip       = 1.2; // tongue thickness
@@ -49,13 +50,30 @@ module inner_solid() {
   taper_solid(iw, id_, tw - 2 * wall, td - 2 * wall, 0, height - wall);
 }
 
+// flared cut through the roof: wider at the outside, throat at the inside
+module hole_cut() {
+  hull() {
+    translate([0, 0, height - 0.05])
+      cube([top_hole_w + 2 * flare, top_hole_d + 2 * flare, 0.1], center = true);
+    translate([0, 0, height - wall - 1])
+      cube([top_hole_w, top_hole_d, 0.1], center = true);
+  }
+}
+
 module cover() {
   difference() {
     outer_solid();
     inner_solid();
-    if (top_hole_w > 0 && top_hole_d > 0)
-      translate([0, 0, height - wall])
-        cube([top_hole_w, top_hole_d, wall + 4], center = true);
+    if (top_hole_w > 0 && top_hole_d > 0) hole_cut();
+  }
+}
+
+// the strip of wall the tongue occupies, kept clear of the funnel opening
+module tongue_zone() {
+  difference() {
+    translate([lip_len / 2, 0, height / 2])
+      cube([lip_len, 3 * bd, height + 4], center = true);
+    if (top_hole_w > 0 && top_hole_d > 0) hole_cut();
   }
 }
 
@@ -68,8 +86,7 @@ module tongue() {
                   0, height - wall + lip_eff);
       inner_solid();
     }
-    translate([lip_len / 2, 0, height / 2])
-      cube([lip_len, 3 * bd, height + 4], center = true);
+    tongue_zone();
   }
 }
 

@@ -23,7 +23,7 @@ a Weedo Tina2 bed (100 x 100 x 100 mm).
 | Height | 84 mm |
 | Wall | 2.4 mm |
 | Clearance over body | 0.5 mm per side |
-| Top | closed (opening optional via `top_hole_w/d`) |
+| Top opening | 90 x 36 mm, flared 4 mm per side at the roof |
 | Split | down the middle at x = 0 |
 | Joint | 10 mm tongue on the left half, 1.2 mm thick, 0.2 mm glue gap |
 
