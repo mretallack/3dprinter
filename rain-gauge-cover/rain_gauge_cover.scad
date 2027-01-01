@@ -22,6 +22,10 @@ wall   = 2.4;    // printed wall thickness
 lip_h  = 20;     // depth of the recess below the top rim
 drain_w = 12;    // drain hole width in the funnel floor
 drain_d = 8;     // drain hole depth in the funnel floor
+hole_rim = 1.2;  // least roof thickness around the drain hole. The funnel
+                 // cone reaches the hole at zero thickness (a knife edge the
+                 // slicer drops), so the roof is thickened from underneath
+                 // there to give the hole a clean, printable wall.
 
 // ---------- seam joint ----------
 lip       = 1.2; // spigot ring thickness
@@ -86,14 +90,56 @@ module drain_hole() {
     cube([drain_w, drain_d, 8], center = true);
 }
 
+// the funnel cone's spread per mm of height
+function funnel_dx() = (in_w(roof_top) - drain_w) / (roof_top - cav_top);
+function funnel_dy() = (in_d(roof_top) - drain_d) / (roof_top - cav_top);
+
+// collar under the roof around the drain hole: its underside is the funnel
+// cone moved down by hole_rim, so the floor stays at least hole_rim thick
+// right up to the hole wall. Without it the cone meets the cavity ceiling at
+// the hole rim in a knife edge, which the slicer cannot print: the printed
+// hole came out about 14 x 10 mm and off centre.
+module drain_collar() {
+  taper_solid(drain_w, drain_d,
+              drain_w + funnel_dx() * hole_rim,
+              drain_d + funnel_dy() * hole_rim,
+              cav_top - hole_rim, cav_top);
+}
+
 module cover() {
   difference() {
-    outer_solid();
-    cavity_solid();
-    recess_solid();
-    funnel_cut();
+    union() {
+      difference() {
+        outer_solid();
+        cavity_solid();
+        recess_solid();
+        funnel_cut();
+      }
+      drain_collar();
+    }
     drain_hole();
   }
+}
+
+// how far the neck stands proud of the left half's inner wall, and how fast
+// the inner wall moves in y with height (the cover tapers)
+neck_protrusion = lip + lip_clear;
+wall_d_slope = (top_d - 2 * wall - id_) / (2 * height);
+// The neck is clipped back so it ramps from flush with the inner wall at
+// x = -neck_len to full depth at the seam. Otherwise its end at x = -neck_len
+// is a 1.4 mm horizontal ledge facing the bed (an overhang, unsupported when
+// the left half is printed on its end wall); the ramp is ~20 deg from
+// vertical and prints cleanly.
+module neck_ramp_cut() {
+  shear = [
+    [1, 0, 0, 0],
+    [-neck_protrusion / neck_len, 1, wall_d_slope, 0],
+    [0, 0, 1, 0],
+    [0, 0, 0, 1]
+  ];
+  for (s = [1, -1]) scale([1, s, 1]) multmatrix(shear)
+    translate([-neck_len, 0, -2])
+      cube([neck_len, id_ / 2 - neck_protrusion, cav_top + 4]);
 }
 
 // spigot ring: thin strip just inside the right half's cavity, running lip_len
@@ -109,14 +155,17 @@ module tongue() {
       cube([lip_len, 3 * base_d, spig_z1 + 4], center = true);
   }
   // neck: runs back from the seam and fuses into the left half's wall
-  intersection() {
-    difference() {
-      taper_solid(iw + 2, id_ + 2, in_w(cav_top) + 2, in_d(cav_top) + 2,
-                  0, cav_top);
-      taper_solid(spig_iw0, spig_id0, spig_iw1, spig_id1, 0, cav_top);
+  difference() {
+    intersection() {
+      difference() {
+        taper_solid(iw + 2, id_ + 2, in_w(cav_top) + 2, in_d(cav_top) + 2,
+                    0, cav_top);
+        taper_solid(spig_iw0, spig_id0, spig_iw1, spig_id1, 0, cav_top);
+      }
+      translate([-neck_len / 2, 0, cav_top / 2])
+        cube([neck_len, 3 * base_d, cav_top + 4], center = true);
     }
-    translate([-neck_len / 2, 0, cav_top / 2])
-      cube([neck_len, 3 * base_d, cav_top + 4], center = true);
+    neck_ramp_cut();
   }
 }
 
