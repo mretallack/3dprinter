@@ -6,8 +6,9 @@
 // Sizes from the Misol drawing: cover 120 x 60 at the bottom, 115 x 55 at the
 // top, 83 mm tall; base plate 150 x 60 x 11 mm; two O5 holes 136 mm apart.
 //
-// The half seam is the x = 0 plane. The left half carries a thin tongue that
-// sits inside the right half's wall so the two halves line up when glued.
+// The half seam is the x = 0 plane. The left half carries a thin spigot ring
+// that sits inside the right half's cavity with a small glue gap, so the two
+// halves line up when glued and the seam faces meet.
 
 $fn = 64;
 
@@ -23,16 +24,26 @@ drain_w = 12;    // drain hole width in the funnel floor
 drain_d = 8;     // drain hole depth in the funnel floor
 
 // ---------- seam joint ----------
-lip       = 1.2; // tongue thickness
-lip_len   = 10;  // how far the tongue reaches across the seam
-lip_clear = 0.2; // glue gap between tongue and the other half
+lip       = 1.2; // spigot ring thickness
+lip_len   = 10;  // how far the spigot reaches into the other half
+neck_len  = 4;   // how far the neck runs back along the left half's wall
+lip_clear = 0.2; // glue gap per side between spigot and the other half
 
 // ---------- derived ----------
 iw = base_w - 2 * wall;    // inner bottom width
 id_ = base_d - 2 * wall;   // inner bottom depth
 cav_top = height - lip_h;  // underside of the closed top
 roof_top = cav_top + wall; // upper side of the closed top
-lip_eff = lip - lip_clear;
+// spigot ring: outer face just inside the right half's cavity, thickness lip
+spig_z1 = cav_top - lip_clear;   // stop short of the right half's roof
+spig_w0 = iw - 2 * lip_clear;
+spig_d0 = id_ - 2 * lip_clear;
+spig_w1 = in_w(spig_z1) - 2 * lip_clear;
+spig_d1 = in_d(spig_z1) - 2 * lip_clear;
+spig_iw0 = spig_w0 - 2 * lip;
+spig_id0 = spig_d0 - 2 * lip;
+spig_iw1 = spig_w1 - 2 * lip;
+spig_id1 = spig_d1 - 2 * lip;
 
 part = "assembly"; // assembly | left | right | left_print | right_print
 
@@ -85,17 +96,27 @@ module cover() {
   }
 }
 
-// thin strip hugging the inside of the wall, used as the seam tongue
+// spigot ring: thin strip just inside the right half's cavity, running lip_len
+// past the seam, plus a short neck that joins it to the left half's wall.
 module tongue() {
+  // spigot: reaches across the seam into the right half's cavity
   intersection() {
     difference() {
-      taper_solid(iw + 2 * lip_eff, id_ + 2 * lip_eff,
-                  in_w(cav_top) + 2 * lip_eff, in_d(cav_top) + 2 * lip_eff,
-                  0, cav_top);
-      cavity_solid();
+      taper_solid(spig_w0, spig_d0, spig_w1, spig_d1, 0, spig_z1);
+      taper_solid(spig_iw0, spig_id0, spig_iw1, spig_id1, 0, spig_z1);
     }
-    translate([lip_len / 2, 0, cav_top / 2])
-      cube([lip_len, 3 * base_d, cav_top + 4], center = true);
+    translate([lip_len / 2, 0, spig_z1 / 2])
+      cube([lip_len, 3 * base_d, spig_z1 + 4], center = true);
+  }
+  // neck: runs back from the seam and fuses into the left half's wall
+  intersection() {
+    difference() {
+      taper_solid(iw + 2, id_ + 2, in_w(cav_top) + 2, in_d(cav_top) + 2,
+                  0, cav_top);
+      taper_solid(spig_iw0, spig_id0, spig_iw1, spig_id1, 0, cav_top);
+    }
+    translate([-neck_len / 2, 0, cav_top / 2])
+      cube([neck_len, 3 * base_d, cav_top + 4], center = true);
   }
 }
 

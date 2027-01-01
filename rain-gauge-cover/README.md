@@ -33,7 +33,7 @@ Misol product photos showing the open sleeve.
 | Drain hole | 12 x 8 mm, centre of the funnel |
 | Bottom | open |
 | Split | down the middle at x = 0 |
-| Joint | 10 mm tongue on the left half, 1.2 mm thick, 0.2 mm glue gap |
+| Joint | 10 mm spigot ring on the left half, 1.2 mm thick, 0.2 mm glue gap inside the right half's cavity |
 
 ## Print fit
 
@@ -53,8 +53,10 @@ margin so it fits in 100 mm.
 
 ## Glue and seal
 
-Superglue the tongue to the right half's inside wall, then run a thin bead of
-silicone along the inside seam.
+Slide the left half's spigot ring into the right half's cavity until the seam
+faces meet. The spigot sits 0.2 mm inside the right cavity all round, so the
+two outer shells line up. Superglue the spigot to the right half's inside
+wall, then run a thin bead of silicone along the inside seam.
 
 ## Files
 
