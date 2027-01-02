@@ -61,6 +61,21 @@ When handling user requests related to viewing, slicing, rendering, or printing 
 - **Do not guess parameters or docker commands**; use the exact proven commands, overrides, and post-processing steps documented in the respective skill files (e.g. required CuraEngine CLI overrides, temperature post-processing with `sed`, and OctoPrint API calls).
 - **Check dimensions and orientation** as outlined in `scad-to-print` before initiating prints.
 
+## Pre-print gate (mandatory)
+
+`agent.md` holds the binding print rules. Two of them prevent the failures seen so far:
+
+1. **Never send G-code with a placeholder.** CuraEngine leaves
+   `M109 S{material_print_temperature_layer_0}` in the file. The printer ignores
+   it and prints cold. Fix it with `sed` or pass explicit `machine_start_gcode`.
+2. **Run the gate script before every upload:**
+   ```bash
+   python3 .kiro/skills/scad-to-print/verify_gcode.py output.gcode
+   ```
+   It must print `OK:` and exit 0. Do not upload on a failure.
+
+See `.kiro/skills/scad-to-print/SKILL.md` for the full pipeline.
+
 ## Building
 
 ```bash

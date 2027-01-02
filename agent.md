@@ -119,9 +119,17 @@ Before generating GCode, slicing, or sending any print job to OctoPrint, you **M
   - `material_print_temperature_layer_0 = 210`
 
 ### 3. GCode Safety Gates (Zero-Stub & Temperature Rule)
+- [ ] **Run the gate script — this is not optional:**
+  ```bash
+  python3 .kiro/skills/scad-to-print/verify_gcode.py output.gcode
+  ```
+  It must print `OK:` and exit 0. It fails on unresolved placeholders, a missing or cold `M109`, no extrusion, no layer tags, or a tiny file. Paste its output into the report.
 - [ ] **File Size:** Output `.gcode` file size is substantial (> 10 KB).
 - [ ] **Extrusion Check:** File contains valid extrusion (`E`) commands and layer tags (`;LAYER:`).
 - [ ] **Start GCode / Temperature Wait:** Explicitly includes `M109 S210` so the hotend pauses and heats fully to 210°C before printing begins (preventing cold extrusion stalls).
+- [ ] **No Placeholders:** No `{...}` variable survives in any command line. Comments are fine; commands are not.
+
+> **Why this exists:** on 2026-11-23 a print was started with `M109 S{material_print_temperature_layer_0}` left in the file. The printer ignored the line, never waited, and began extruding cold at 150 °C. The sed fix in the temperature rule above was skipped. The gate script now catches that class of mistake.
 
 ### 4. OctoPrint & Printer State
 - [ ] **Printer Status:** OctoPrint reports state as `Operational` and connected.

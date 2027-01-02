@@ -140,6 +140,14 @@ wc -l output.gcode  # Should be thousands of lines
 grep "^;LAYER:" output.gcode | tail -1  # Should show final layer number
 ```
 
+### 3. Run the hard gate (mandatory)
+```bash
+python3 .kiro/skills/scad-to-print/verify_gcode.py output.gcode
+```
+It must print `OK:` and exit 0. It rejects unresolved placeholders, a missing or
+cold `M109`, no extrusion, no layer tags, and tiny files. Never upload on a
+failure.
+
 ## Step 3: Upload to OctoPrint
 
 ```bash
