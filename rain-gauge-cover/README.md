@@ -78,12 +78,14 @@ wall, then run a thin bead of silicone along the inside seam.
 - `rain_gauge_cover.scad` - parametric model
 - `rain_gauge_cover_left.stl` - left half, print orientation (ready to slice)
 - `rain_gauge_cover_right.stl` - right half, print orientation (ready to slice)
-- `cover_assembly.png` - render
 - `cover_left_print.png` - left half, print orientation
 - `cover_right_print.png` - right half, print orientation
 - `cover_hole_assembly.png` - funnel and drain hole from above and below
 - `cover_hole_sections.png` - cross-sections through the hole and collar
 - `cover_hole_right.png`, `cover_hole_left.png` - each half's hole notch
+
+All images show the current model (with the drain collar and ramped neck).
+Old renders from before those fixes have been removed.
 
 ## Build
 
