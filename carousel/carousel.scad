@@ -47,19 +47,19 @@ pole_collar_h = 2;          // collar height
 pole_collar_r = 6;          // collar radius
 
 // --- Platform parameters ---
-platform_radius = 20;       // 40mm diameter
+platform_radius = 25;       // 50mm diameter
 platform_thickness = 3;
 peg_radius = 1;
 peg_height = 5;
-peg_inset = 14;             // distance from centre to pegs
+peg_inset = 18;             // distance from centre to pegs
 vehicle_count = 4;
 
 // --- Canopy parameters ---
-canopy_radius = 20;         // base radius (matches platform)
+canopy_radius = 25;         // base radius (matches platform)
 canopy_height = 20;         // 45 degree slope
 
 // --- Vehicle parameters ---
-vehicle_thickness = 3;
+vehicle_thickness = 5;
 vehicle_hole_r = 1.2;       // slightly larger than peg for fit
 
 // --- Clearances ---
@@ -342,82 +342,82 @@ module vehicle_base(profile_points) {
 }
 
 module vehicle_horse() {
-    // Simplified horse profile ~8x10mm
+    // Simplified horse profile ~14x20mm (2× scale)
     points = [
         [0, 0],       // base centre-left
-        [-3, 0],      // base left
-        [-3, 4],      // body left
-        [-2, 6],      // neck start
-        [-1.5, 9],    // head bottom
-        [-2.5, 10],   // head top
-        [-1, 10],     // snout
-        [-0.5, 8.5],  // jaw
-        [0, 9],       // neck front
-        [1, 7],       // chest
-        [3, 6],       // body right
-        [3, 4],       // rump
-        [4, 3],       // tail
-        [3, 2],       // tail end
-        [3, 0],       // base right
+        [-6, 0],      // base left
+        [-6, 8],      // body left
+        [-4, 12],     // neck start
+        [-3, 18],     // head bottom
+        [-5, 20],     // head top
+        [-2, 20],     // snout
+        [-1, 17],     // jaw
+        [0, 18],      // neck front
+        [2, 14],      // chest
+        [6, 12],      // body right
+        [6, 8],       // rump
+        [8, 6],       // tail
+        [6, 4],       // tail end
+        [6, 0],       // base right
     ];
     vehicle_base(points);
 }
 
 module vehicle_car() {
-    // Simplified car profile ~10x6mm
+    // Simplified car profile ~20x10mm (2× scale)
     points = [
         [0, 0],       // base centre
-        [-5, 0],      // base left
-        [-5, 2],      // body left
-        [-4, 2],      // hood start
-        [-3, 4],      // windscreen bottom
-        [-1, 5],      // roof left
-        [2, 5],       // roof right
-        [3.5, 4],     // rear windscreen
-        [4, 2.5],     // trunk
-        [5, 2],       // body right
-        [5, 0],       // base right
+        [-10, 0],     // base left
+        [-10, 4],     // body left
+        [-8, 4],      // hood start
+        [-6, 8],      // windscreen bottom
+        [-2, 10],     // roof left
+        [4, 10],      // roof right
+        [7, 8],       // rear windscreen
+        [8, 5],       // trunk
+        [10, 4],      // body right
+        [10, 0],      // base right
     ];
     vehicle_base(points);
 }
 
 module vehicle_rocket() {
-    // Simplified rocket profile ~5x12mm
+    // Simplified rocket profile ~12x24mm (2× scale)
     points = [
         [0, 0],       // base centre
-        [-2, 0],      // fin left
-        [-3, 1],      // fin tip left
-        [-2, 2],      // fin top left
-        [-1.5, 2],    // body left bottom
-        [-1.5, 9],    // body left top
-        [-0.5, 11],   // nose left
-        [0, 12],      // nose tip
-        [0.5, 11],    // nose right
-        [1.5, 9],     // body right top
-        [1.5, 2],     // body right bottom
-        [2, 2],       // fin top right
-        [3, 1],       // fin tip right
-        [2, 0],       // fin right
+        [-4, 0],      // fin left
+        [-6, 2],      // fin tip left
+        [-4, 4],      // fin top left
+        [-3, 4],      // body left bottom
+        [-3, 18],     // body left top
+        [-1, 22],     // nose left
+        [0, 24],      // nose tip
+        [1, 22],      // nose right
+        [3, 18],      // body right top
+        [3, 4],       // body right bottom
+        [4, 4],       // fin top right
+        [6, 2],       // fin tip right
+        [4, 0],       // fin right
     ];
     vehicle_base(points);
 }
 
 module vehicle_boat() {
-    // Simplified boat profile ~10x7mm
+    // Simplified boat profile ~19x10mm (2× scale)
     points = [
         [0, 0],       // base centre
-        [-4, 0],      // hull left bottom
-        [-5, 1],      // bow
-        [-4, 2],      // hull left top
-        [-3, 2],      // deck left
-        [-2, 4],      // cabin left
-        [-1, 5],      // cabin roof left
-        [1, 5],       // cabin roof right
-        [2, 4],       // cabin right
-        [3, 2],       // deck right
-        [4, 2],       // hull right top
-        [4.5, 1],     // stern
-        [4, 0],       // hull right bottom
+        [-8, 0],      // hull left bottom
+        [-10, 2],     // bow
+        [-8, 4],      // hull left top
+        [-6, 4],      // deck left
+        [-4, 8],      // cabin left
+        [-2, 10],     // cabin roof left
+        [2, 10],      // cabin roof right
+        [4, 8],       // cabin right
+        [6, 4],       // deck right
+        [8, 4],       // hull right top
+        [9, 2],       // stern
+        [8, 0],       // hull right bottom
     ];
     vehicle_base(points);
 }
